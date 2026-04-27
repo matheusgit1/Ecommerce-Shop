@@ -2,6 +2,42 @@
 
 Este repositório implementa uma arquitetura de **microserviços** para um projeto de e-commerce, destacando práticas modernas como **Vertical Slice**, **Clean Code**, **Clean Architecture**, **CQRS**, **Event-Driven Architecture**, **gRPC** e **API Gateway**.
 
+## Como rodar o projeto
+
+Requisitos:
+
+- Docker Desktop instalado
+- `docker-compose` disponível
+- Windows: a configuração utiliza `${APPDATA}` para montar `UserSecrets` e certificados HTTPS
+
+Passos para iniciar o ambiente:
+
+```bash
+docker-compose -f docker-compose.yml -f docker-compose.override.yml up -d
+```
+
+Para encerrar o ambiente:
+
+```bash
+docker-compose down
+```
+
+Serviços e endereços:
+
+- Shopping Web: `https://localhost:6065` / `http://localhost:6005`
+- YARP API Gateway: `https://localhost:6064` / `http://localhost:6004`
+- Catalog API: `https://localhost:6060` / `http://localhost:6000`
+- Basket API: `https://localhost:6061` / `http://localhost:6001`
+- Ordering API: `https://localhost:6063` / `http://localhost:6003`
+- Discount gRPC: `https://localhost:6062` / `http://localhost:6002`
+- RabbitMQ Management: `http://localhost:15672` (usuário: `guest`, senha: `guest`)
+
+Banco de dados expostos:
+
+- PostgreSQL Catalog: `localhost:5432`
+- PostgreSQL Basket: `localhost:5433`
+- SQL Server Ordering: `localhost:1433`
+
 ## Tecnologias principais
 
 - .NET 8 e C# 12
@@ -91,31 +127,6 @@ O arquivo `docker-compose.yml` orquestra todos os serviços e dependências do p
 
 - Aplicação web ASP.NET Core com Razor Pages
 - UI que consome APIs via YARP Gateway
-
-## Como executar
-
-Pré-requisitos:
-
-- Visual Studio 2022 ou VS Code
-- .NET 8 SDK ou superior
-- Docker Desktop
-
-### Passos
-
-1. Abra o repositório na raiz do projeto.
-2. Inicie o Docker Desktop.
-3. Execute o `docker-compose` usando o arquivo principal:
-
-```bash
-docker-compose -f docker-compose.yml -f docker-compose.override.yml up -d
-```
-
-4. Aguarde a inicialização dos contêineres.
-5. Acesse a aplicação web em:
-
-```text
-https://localhost:6065
-```
 
 ## Estrutura de pastas
 
